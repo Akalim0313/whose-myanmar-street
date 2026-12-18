@@ -693,6 +693,10 @@ body.drifting #g-asm-rels > path:not(.drift){opacity:.18} body.drifting #g-links
         <p class="note" style="margin-top:8px">接縫：</p>
         <ul class="routes">${rels().filter(r => r.type === '錯位').map(r => `<li><span class="dot" style="background:var(--ink)"></span><div><div class="r2">${esc(r.note)}</div></div></li>`).join('')}</ul>
       </section>
+      <section class="blk"><h2>影片：住與民</h2>
+        <p class="note">把這個名字的飄移剪成一支 1 分 56 秒的影片（無聲）。</p>
+        <video src="video/zhu-min.mp4" controls playsinline preload="metadata" style="width:100%;border-radius:8px;background:#111"></video>
+      </section>
       <section class="blk"><h2>這個名字被誰接手、轉成什麼</h2>
         <p class="note">每一個加進來的行動者，都接手前面的東西，再把它轉向：從法律身分、家鄉味，到觀光、平台、政治。名字沒有變，裝的東西一直在飄移。點一步，地圖會畫出是誰接手了誰。</p>
         <ol class="routes" style="padding:0;list-style:none">${DRIFT.map(([y, a, b, did, became], i) => { const A = nodeById(a), B = b && nodeById(b); return `<li class="${driftSel === i ? 'on' : ''}"><span class="dot" style="background:${driftSel === i ? 'var(--official)' : 'var(--ink-3)'}"></span><div><button type="button" class="linkbtn r1" data-drift="${i}" style="text-align:left">${i + 1}. ${esc(A ? A.name : a)}${B ? ' → ' + esc(B.name) : ''}${y ? `<span class="r2" style="margin-left:6px">${esc(y)}</span>` : ''}</button><div class="r2">${esc(did)}</div><div class="r2" style="color:var(--ink)">→ ${esc(became)}</div></div></li>`; }).join('')}</ol>
