@@ -197,10 +197,15 @@ body.drifting #g-asm-rels > path:not(.drift){opacity:.18} body.drifting #g-links
   };
   /* Shared votes: a Google Apps Script web app that appends to a sheet (POST) and returns every visitor's latest picks (GET). */
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIuvjUErzhklGSICjmM_PzjX61As0pYo5gyZAwkwyzDy9btDZWOBOjauWcgSjr0Amm/exec';
+  let lastSig = null;
   async function pull() {
     if (!ENDPOINT) return;
     try {
       const r = await fetch(ENDPOINT + '?t=' + Date.now()); const all = await r.json();
+      const sig = JSON.stringify(all); if (sig === lastSig) return;
+      /* don't redraw the page while a video is playing; try again on the next poll */
+      if ([...document.querySelectorAll('video')].some(v => !v.paused && !v.ended)) return;
+      lastSig = sig;
       Object.keys(store).filter(k => k.startsWith('audience/')).forEach(k => delete store[k]);
       Object.entries(all || {}).forEach(([id, p]) => { if (p && typeof p === 'object') store['audience/' + id] = { picks: p }; });
       fire('audience');
